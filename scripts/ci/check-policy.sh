@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the same pinned correctness and workflow policy as the retained hosted gates.
+# Run the pinned shared source, correctness and workflow policy (formerly hosted gates).
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 git_local_environment=$(git rev-parse --local-env-vars)

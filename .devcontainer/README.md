@@ -30,6 +30,7 @@ where supported. Distribution packages resolve from the configured Debian
 repositories at build time. Update image pins and rerun setup and native checks
 together. Existing native and Nix workflows remain available independently.
 
-The development container uses Node 26. The retained hosted Linux lane builds
-this Dockerfile and runs its isolated post-create smoke for devcontainer
-changes; native Woodpecker Nix checks are separate evidence.
+The development container uses Node 26. Woodpecker lints and builds this
+Dockerfile for devcontainer changes without running it. The manual GitHub
+Development environment workflow runs its isolated post-create smoke; dispatch
+it for devcontainer changes. Native Woodpecker Nix checks are separate evidence.

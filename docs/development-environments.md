@@ -50,9 +50,11 @@ credentials, privileged mode, host Docker socket, or host Nix store. See the
 [validation contract](../specs/003-woodpecker-validation/spec.md) and
 [delivery playbook](../RELEASING.md) for acceptance and hosted-check coexistence.
 
-The Linux native gate now runs on Woodpecker; GitHub retains macOS and actual
-Docker acceptance. Devcontainer-only edits select a hosted build of the actual
-Dockerfile and an isolated setup smoke. A native Nix success alone does not prove
+The Linux native gate, hadolint and a build-only devcontainer image check run
+on Woodpecker. macOS `devenv test` and running the Docker development and
+devcontainer images are a manual GitHub fallback (Development environment
+workflow, `workflow_dispatch`) until mac01 has Nix; dispatch it for devenv or
+devcontainer changes. A native Nix success alone does not prove
 a devcontainer update works. Review Woodpecker image pins monthly and after
 security releases; update through a reviewed PR with native evidence.
 
@@ -67,8 +69,8 @@ helper places `--registry` on the `copy` subcommand, as required by this CLI.
 Accept flake configuration only on the immutable CLI invocation. Its reviewed
 configuration adds the two official public caches and their signing keys. Do
 not enable global acceptance of arbitrary repository flake configuration.
-Require real native PR and main execution, plus the retained actual Docker
-image check, before accepting the upgrade; platform and cache warnings must
+Require real native PR and main execution, plus a dispatched run of the manual
+Docker image fallback, before accepting the upgrade; platform and cache warnings must
 be absent.
 
 Project source checks omit the ignored `.devenv/`, `.devenv.*/` and `.direnv/`

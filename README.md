@@ -1,6 +1,6 @@
 # image-utils
 
-[![CI](https://github.com/bolens/image-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/bolens/image-utils/actions/workflows/ci.yml)
+[![CI](https://woodpecker.bolens.dev/api/badges/18/status.svg)](https://woodpecker.bolens.dev/repos/18)
 
 Convert raster formats, prepare previews, inspect metadata, and check image libraries from the command line. Your originals stay where they are.
 

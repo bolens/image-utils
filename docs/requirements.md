@@ -6,7 +6,7 @@ GNU/Linux, Bash 4.3+, Python 3.11+, and GNU Make for development shortcuts. No t
 
 Image operations require ImageMagick **7** (`magick`). Library hashing and inventory need only Python. Codec availability depends on your ImageMagick build: AVIF/HEIC use libheif delegates, JXL uses libjxl, and WebP uses libwebp. `magick -list format` shows local support. Missing delegates are reported as operation failures. Tests mark unavailable optional encode delegates as skips.
 
-Ubuntu 24.04 ships ImageMagick 6, so image CI builds the pinned ImageMagick 7 release shown in its workflow. The CI build is a disposable runner operation, not a user-machine installer. One preparation job builds it for both Python test jobs. The compiled installation is cached by pinned source/build recipe, dependency lists, architecture, and hosted-runner image version. Cache hits skip compilation. Cache misses use all runner cores. Runtime packages are installed separately in each test job, and a missing shared cache fails explicitly.
+Debian and Ubuntu releases may ship ImageMagick 6, so each Woodpecker Python test step builds the pinned ImageMagick 7 release from `scripts/build-imagemagick.sh` and `ci/imagemagick-build-deps.txt`, the same recipe the runtime Dockerfile uses. The CI build is a disposable runner operation, not a user-machine installer. Each step compiles into its own prefix and fails before testing if `magick` is missing.
 
 ImageMagick processes local raster files. Keep ImageMagick, its delegates, and its security policy maintained. Inputs use the listed raster extensions and are staged under literal filenames before invoking ImageMagick. These restrictions do not sandbox the image parser.
 

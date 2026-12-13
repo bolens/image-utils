@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move hosted validation to Woodpecker: hadolint and build-only runtime and devcontainer image checks join the Python, devenv and policy steps, and new Windows and macOS lanes verify a clean LF checkout. GitHub keeps GHCR publication, Pages and a manual development-environment fallback. The README badge shows Woodpecker status.
+
 - Reject symlinks hidden by parent-path normalization before reading inputs or publishing outputs.
 - Reject symlinked configuration and manifest paths. Use regular files for these inputs; dangling default-config links now report an error.
 

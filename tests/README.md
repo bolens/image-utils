@@ -6,7 +6,7 @@
 
 Image tests exercise conversion delegates, transforms, metadata, animation refusal, and thumbnail bounds.
 
-Without `magick`, the image functional suite is skipped. Unavailable encode delegates may skip individual tests or format subtests. The unittest report names every skip. CI installs the core dependencies and retains the report as an artifact. Tests require no personal media and perform no network enrichment.
+Without `magick`, the image functional suite is skipped. Unavailable encode delegates may skip individual tests or format subtests. The unittest report names every skip. CI installs the core dependencies; the Woodpecker step log retains the report. Tests require no personal media and perform no network enrichment.
 
 Shared regression tests also cover direct manifest-response round trips, malformed and ambiguous manifests, size-filtered duplicate hashing, and bounded batch submission with stable result ordering.
 
@@ -23,7 +23,7 @@ Pixel checks use a small asymmetric RGB fixture with explicit expected bytes for
 `make test-docker` builds the runtime image and tests disposable bind-mounted
 fixtures, non-root ownership, read-only root operation and CLI failure behavior.
 It requires Docker and host Python 3.11+. `CONTAINER_ENGINE=podman` uses rootless
-Podman locally. Docker CI runs this target on every PR and main push.
+Podman locally. GitHub runs this target before each GHCR publication on main; Woodpecker builds the image without running it for Docker-relevant PRs.
 
 The PPM/PNG round-trip test compares exact RGB pixels and checks dry runs,
 source retention, collision refusal and corrupt-input non-publication.
