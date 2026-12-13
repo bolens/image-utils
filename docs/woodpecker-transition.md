@@ -3,14 +3,14 @@
 [Documentation](README.md)
 
 Woodpecker owns hosted validation. [`.woodpecker/woodpecker.yml`](../.woodpecker/woodpecker.yml)
-runs the locked Linux `devenv test`, explicit Python 3.11 and 3.14 compatibility
+runs the locked Linux `devenv test`, explicit Python 3.11 and 3.15 compatibility
 steps, source and workflow policy, hadolint and build-only runtime and devcontainer
 image checks. Each pinned Debian Trixie image
 asserts its interpreter version before running `make PYTHON=python3 check test-all`.
 Test subprocesses resolve the same image interpreter. Fixtures receive private
 HOME/XDG/TMPDIR paths; no host library or Docker socket is mounted.
 
-`bash scripts/ci/check-python.sh 3.11` (or `3.14`) is the lane entrypoint. It
+`bash scripts/ci/check-python.sh 3.11` (or `3.15`) is the lane entrypoint. It
 requires the real domain backend before invoking tests, so a missing core tool
 cannot silently turn the functional suite into a skip. Existing optional format
 or codec skips remain visible in unittest output. Native job logs retain the
@@ -21,9 +21,9 @@ Both compatibility lanes reuse `scripts/build-imagemagick.sh` and the tracked bu
 
 `bash scripts/ci/check-policy.sh` runs the same pinned shared maintained-source
 policy as the retired hosted Source lint workflow, followed by actionlint 1.7.12 and
-zizmor 1.29.0 with offline medium-severity/medium-confidence thresholds. It
-fetches immutable tooling revision `7603518f305fb76f7bb1b9979f2692521f633b82`, uses
-Ruff 0.15.20 and its locked Node dependencies, and removes invocation-owned
+zizmor 1.33.1 with offline medium-severity/medium-confidence thresholds. It
+fetches immutable tooling revision `cbe2f2d4e393819c9041853aee2b055807fec90d`, uses
+Ruff 0.17.7 and its locked Node dependencies, and removes invocation-owned
 tooling, caches and the Python environment. Checks are credential-free.
 
 ## Repository CI groups
@@ -46,7 +46,7 @@ reproduction and Woodpecker execution:
 | `validate` / Windows checkout | `windows.yml` `checkout-integrity` | `git status --porcelain=v1 --untracked-files=no`; `git ls-files --eol` |
 | `validate` / macOS checkout | `macos.yml` `checkout-integrity` (cron `os-checks` or manual `UTILS_OS_CHECKS`) | same as Windows |
 | `test` / Python 3.11 | `test-python-3-11` | `bash scripts/ci/check-python.sh 3.11` |
-| `test` / Python 3.14 | `test-python-3-14` | `bash scripts/ci/check-python.sh 3.14` |
+| `test` / Python 3.15 | `test-python-3-15` | `bash scripts/ci/check-python.sh 3.15` |
 | `site` / generated site | `make check` in the Python steps; GitHub Pages deploys `site/` on main | `make check` |
 | `publish` / runtime container | GitHub Docker workflow on main, schedule or dispatch | `make test-docker`; publication stays on trusted main |
 
