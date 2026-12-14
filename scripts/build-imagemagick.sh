@@ -6,7 +6,7 @@ if [[ $# != 1 || $1 != /* ]]; then
   exit 2
 fi
 prefix=$1
-revision=fb965f1b54a65ddb633f8c2eac4452c782c66d7f # ImageMagick 7.1.2-31
+revision=66f4398441a0cdc08324962a98b0c472f7df0cee # ImageMagick 7.1.2-38
 build_dir=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/image-utils-build.XXXXXX")
 trap 'rm -rf -- "$build_dir"' EXIT
 
