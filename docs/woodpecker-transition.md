@@ -80,6 +80,8 @@ Require actual native PR and genuine-main success for
   built image, and mac01 has no Nix yet. Dispatch it for devcontainer or devenv
   changes until mac01 gets Nix.
 - Spec Kit and maintainer auto-assignment remain on GitHub.
+- [Pull request labels](../.github/workflows/pr-labeler.yml) label
+  same-repository pull requests by changed area from `.github/labeler.yml`.
 
 The hosted CI, Source lint and pull-request Docker workflows are removed. The
 hosted ImageMagick preparation job and its compile cache went with CI: both
